@@ -433,6 +433,79 @@ table.oc{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:13px
 .err{color:#b91c1c;font-size:13px;min-height:18px;margin-top:6px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.kp,.anh .kp{grid-template-columns:repeat(3,minmax(0,1fr))}.ttl span,.user{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- case photos ---------- */
+.g td.c-name{position:relative}
+.g td.c-name input{padding-right:46px}
+.phb{position:absolute;right:4px;top:50%;transform:translateY(-50%);z-index:2;height:22px;min-width:22px;padding:0 6px;border-radius:8px;border:1px solid rgba(99,102,241,.25);background:rgba(255,255,255,.75);color:#3730a3;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:3px;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s,transform .2s}
+.phb svg{width:13px;height:13px}
+.phb.has{opacity:1;background:linear-gradient(135deg,#eef2ff,#ecfeff);border-color:rgba(99,102,241,.45)}
+tr:hover .phb,.phb:focus-visible{opacity:1}
+.phb:hover{background:#eef2ff;transform:translateY(-50%) scale(1.06)}
+.pmod{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:rgba(15,23,42,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pmod.on{display:grid}
+.pbox{width:min(1280px,100%);height:min(860px,100%);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;animation:pop .5s var(--spring)}
+.phd{display:flex;align-items:flex-start;gap:12px}
+.phd h4{margin:0;font-size:19px;font-weight:800;word-break:break-word}
+.phd .s{margin:2px 0 0;color:var(--mut);font-size:13px}
+.phd .x{margin-left:auto;flex:none}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pbar .sp{flex:1}
+.pbar .cnt{color:var(--mut);font-size:13px;font-weight:600}
+.pbody{flex:1;min-height:0;overflow:auto;border-radius:16px;position:relative}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:2px}
+.pt{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#eef2ff,#f0fdfa);border:1px solid rgba(255,255,255,.9);cursor:zoom-in;box-shadow:0 8px 18px -14px rgba(30,41,90,.6)}
+.pt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.pt:hover img{transform:scale(1.04)}
+.pt .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:12px}
+.pt .ck{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:8px;border:2px solid #fff;background:rgba(15,23,42,.28);cursor:pointer;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900}
+.pt .ck:hover{background:rgba(99,102,241,.7)}
+.pt.sel{outline:3px solid #6366f1;outline-offset:-3px}
+.pt.sel .ck{background:#6366f1}
+.pt .vb{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(15,23,42,.55);color:#fff;display:grid;place-items:center;font-size:20px;pointer-events:none;border:2px solid rgba(255,255,255,.8)}
+.pt .nm{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(15,23,42,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdrop{border:2px dashed rgba(99,102,241,.35);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:12px;aspect-ratio:4/3;cursor:pointer;background:rgba(255,255,255,.45)}
+.pdrop b{display:block;color:#3730a3;font-size:14px}
+.pbody.drag{outline:3px dashed #6366f1;outline-offset:-3px;background:rgba(238,242,255,.6)}
+.pmsg{padding:40px 10px;text-align:center;color:var(--mut);font-size:14px}
+.pprog{height:6px;border-radius:9px;background:rgba(99,102,241,.12);overflow:hidden;display:none}
+.pprog.on{display:block}
+.pprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6366f1,#06b6d4);transition:width .3s}
+.pbin{width:100%;border-collapse:collapse;font-size:13px}
+.pbin td,.pbin th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.pbin th{color:var(--mut);font-size:12px;font-weight:700}
+.pview{position:fixed;inset:0;z-index:66;display:none;flex-direction:column;background:rgba(8,10,18,.95);user-select:none}
+.pview.on{display:flex}
+.pvh{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e2e8f0;font-size:13px}
+.pvh .sp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvh button{height:34px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.pvh button:hover{background:rgba(255,255,255,.18)}
+.pvh button.on{background:linear-gradient(135deg,#6366f1,#06b6d4);border-color:transparent}
+.pvh .hint{color:#64748b;font-size:12px}
+.pvm{flex:1;min-height:0;display:flex;align-items:center;gap:10px;padding:0 10px}
+.pvm .nav{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer}
+.pvm .nav:hover{background:rgba(255,255,255,.2)}
+.pvs{position:relative;flex:1;min-width:0;height:100%;overflow:hidden;border-radius:10px}
+.pvl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease}
+.pvl.on{opacity:1}
+.pvl .zw{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center;transform-origin:0 0;will-change:transform}
+.pvl img{max-width:100%;max-height:calc(100vh - 210px);object-fit:contain;border-radius:8px;display:block;-webkit-user-drag:none}
+.pvl.kb img{animation:kb 4s ease-out forwards}
+.pvl.kb.alt img{animation-name:kb2}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+@keyframes kb2{from{transform:scale(1.1) translate(1.5%,1%)}to{transform:scale(1) translate(0,0)}}
+.pvs.zoom{cursor:grab}.pvs.drag{cursor:grabbing}
+.pvl iframe{width:min(100%,1100px);height:100%;border:0;border-radius:10px;background:#000}
+.pvl .ld{color:#cbd5e1;font-size:14px}
+.pvstrip{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:thin}
+.pvstrip button{flex:none;position:relative;width:92px;height:66px;border-radius:9px;overflow:hidden;border:2px solid transparent;padding:0;background:#1e293b;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.pvstrip button:hover{opacity:.9}
+.pvstrip button.on{opacity:1;border-color:#22d3ee}
+.pvstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.pvstrip i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px;text-shadow:0 1px 4px #000}
+.pvf{flex:none;padding:2px 16px 12px;color:#94a3b8;font-size:12px;text-align:center}
+.mblock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:28px;text-align:center;background:linear-gradient(135deg,#eef2ff,#ecfeff);font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f172a}
+.mblock b{display:block;font-size:22px;margin:14px 0 8px}
+.mblock p{margin:0;color:#64748b;font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -534,6 +607,29 @@ table.oc{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:13px
 <ellipse cx="100" cy="78" rx="7" ry="26" fill="url(#fur)" filter="url(#soft)"/><ellipse cx="100" cy="54" rx="7.5" ry="8" fill="#fff" filter="url(#soft)"/>
 <circle cx="97" cy="52" r="1.4" fill="#3b2a6b"/><circle cx="103" cy="52" r="1.4" fill="#3b2a6b"/></g></svg></div>
 <div class="arch" id="arch" role="dialog" aria-label="All months"></div>
+<div class="pmod" id="pmod"><div class="pbox glass sheen" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="phd"><div><h4 id="pTitle">Photos</h4><p class="s" id="pSub"></p></div><button class="btn x" id="pClose">Close</button></div>
+  <div class="pbar">
+    <button class="btn home" id="pUp">Upload photos / videos</button>
+    <button class="btn hide" id="pPlay">▶ Slideshow</button>
+    <button class="btn hide" id="pAll">Select all</button>
+    <button class="btn hide" id="pZip">Download all</button>
+    <button class="btn red hide" id="pDel">Delete</button>
+    <span class="cnt" id="pCnt"></span>
+    <span class="sp"></span>
+    <button class="btn hide" id="pBinBtn">Deleted photos</button>
+    <button class="btn hide" id="pBack">Back to photos</button>
+  </div>
+  <div class="pprog" id="pProg"><i></i></div>
+  <div class="pbody" id="pBody"></div>
+  <input type="file" id="pFile" accept="image/*,video/*" multiple hidden>
+</div></div>
+<div class="pview" id="pView">
+  <div class="pvh"><span class="sp" id="pvName"></span><span class="hint">Scroll to zoom · drag to move · Space = play/pause</span><button id="pvPlay">▶ Play</button><button id="pvDl">Download</button><button id="pvClose">Close</button></div>
+  <div class="pvm"><button class="nav" id="pvPrev" aria-label="Previous">‹</button><div class="pvs" id="pvStage"></div><button class="nav" id="pvNext" aria-label="Next">›</button></div>
+  <div class="pvstrip" id="pvStrip"></div>
+  <div class="pvf" id="pvInfo"></div>
+</div>
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="undo" class="hide">Undo</button></div>
 
@@ -541,6 +637,19 @@ table.oc{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:13px
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, update, remove, push, get, onValue, onChildAdded, onChildChanged, onChildRemoved, runTransaction, onDisconnect, serverTimestamp, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+/* ---------- PC / laptop only ---------- */
+{
+  const ua = navigator.userAgent || "";
+  const touch = navigator.maxTouchPoints > 0 || "ontouchstart" in window;
+  const mobile = /Android|iPhone|iPod|iPad|Mobile|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua)
+    || (navigator.userAgentData && navigator.userAgentData.mobile)
+    || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+    || (touch && Math.min(screen.width, screen.height) < 768);
+  if (mobile){
+    document.body.innerHTML = '<div class="mblock"><div><div style="font-size:46px">💻</div><b>Open on a PC or laptop</b><p>UE&amp;A Daily Task Sheet works only on office computers.<br>It does not open on mobile phones or tablets.</p></div></div>';
+    throw new Error("Task Sheet blocked on mobile");
+  }
+}
 const firebaseConfig = {
   apiKey: "AIzaSyBYHSgZjEMM6UtvDEqiMsA9kLFvbxaBPxo",
   authDomain: "unique-task-sheet.firebaseapp.com",
@@ -904,7 +1013,7 @@ function renderGrid(){
   if (stF && stF !== "T") l = l.filter(c => c.st === stF);
   if (q){ const s = q.toLowerCase(); l = l.filter(c => [c.name,c.loc,c.code,c.req,c.app,c.rem,c.asg,fmtDate(c.date)].some(v => String(v||"").toLowerCase().includes(s))); }
   const head = `<thead><tr><th class="rn"></th>${C.map(([,h,w]) => `<th class="${w}">${h}</th>`).join("")}</tr></thead>`;
-  const body = l.map(c => `<tr class="${rowCls(c)}" data-id="${c.id}"><td class="rn${c.carry ? " cr" : ""}" title="${c.carry ? "Carried from " + mLabel(c.carry) + " · " : ""}Click for row options">${pos.get(c.id)}</td>${C.map(([k,,w]) => `<td class="${w}">${cell(k,c)}</td>`).join("")}</tr>`).join("");
+  const body = l.map(c => `<tr class="${rowCls(c)}" data-id="${c.id}"><td class="rn${c.carry ? " cr" : ""}" title="${c.carry ? "Carried from " + mLabel(c.carry) + " · " : ""}Click for row options">${pos.get(c.id)}</td>${C.map(([k,,w]) => `<td class="${w}">${cell(k,c)}${k === "name" ? phBtn(c) : ""}</td>`).join("")}</tr>`).join("");
   const add = !stF && !q ? `<tr class="addrow"><td class="rn">+</td><td colspan="${C.length}"><button id="addBottom"><span class="ic ic-flower" style="filter:hue-rotate(0deg)"><svg viewBox="0 0 24 24"><g class="petals"><ellipse cx="12" cy="6" rx="3" ry="5" fill="#fbcfe8" style="--r:0deg;transform:rotate(0deg)"/><ellipse cx="12" cy="6" rx="3" ry="5" fill="#99f6e4" style="--r:60deg;transform:rotate(60deg)"/><ellipse cx="12" cy="6" rx="3" ry="5" fill="#fbcfe8" style="--r:120deg;transform:rotate(120deg)"/><ellipse cx="12" cy="6" rx="3" ry="5" fill="#99f6e4" style="--r:180deg;transform:rotate(180deg)"/><ellipse cx="12" cy="6" rx="3" ry="5" fill="#fbcfe8" style="--r:240deg;transform:rotate(240deg)"/><ellipse cx="12" cy="6" rx="3" ry="5" fill="#99f6e4" style="--r:300deg;transform:rotate(300deg)"/></g><circle cx="12" cy="12" r="3" fill="#facc15"/></svg></span>Add new case</button></td></tr>` : "";
   $("gw").innerHTML = `<table class="g">${head}<tbody>${body}${add}</tbody></table>`;
 }
@@ -994,6 +1103,7 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab
 $("kpis").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; stF = (stF === b.dataset.k || b.dataset.k === "T") ? "" : b.dataset.k; renderTop(); renderGrid(); });
 $("q").addEventListener("input", e => { q = e.target.value.trim(); renderGrid(); });
 $("gw").addEventListener("click", e => {
+  const ph = e.target.closest("[data-photo]"); if (ph){ e.preventDefault(); return openPhotos(ph.dataset.photo); }
   const z = e.target.closest("[data-an]"); if (z){ e.stopPropagation(); return openSheet("AN|" + z.dataset.an); }
   const gt = e.target.closest("[data-goto]"); if (gt) return gotoRow(gt.dataset.goto);
   if (e.target.closest("#addBank")) return openBankModal();
@@ -1215,6 +1325,7 @@ function patchRow(c){
     if (k === "st") inp.title = STL[c.st] || "";
     if (k === "date") inp.classList.toggle("bad", !!c.date && !/^\d{4}-\d{2}-\d{2}/.test(c.date));
   });
+  const pb = tr.querySelector(".phb"); if (pb){ pb.classList.toggle("has", !!c.pc); pb.innerHTML = CAM + (c.pc ? `<span>${c.pc}</span>` : ""); }
 }
 function subscribeMonth(m){
   MUNSUB.forEach(f => f()); MUNSUB = [];
@@ -1260,6 +1371,7 @@ function kickOut(msg){ logout().then(() => { $("lerr").textContent = msg; }); }
 async function logout(){
   try { if (ME) await remove(ref(db, `presence/${ME.uid}`)); } catch(e){}
   UNSUB.forEach(f => f()); MUNSUB.forEach(f => f()); UNSUB = []; MUNSUB = [];
+  try { closePhotos(); } catch(e){}
   ME = null; cases = []; months = []; VM = null; loaded = false; PRES = {}; USERS = {};
   $("gw").innerHTML = ""; $("online").innerHTML = "";
   $("lp").value = ""; $("login").classList.remove("hide");
@@ -1325,6 +1437,493 @@ onAuthStateChanged(auth, user => {
 });
 $("me").addEventListener("click", () => openSheet("TEAM"));
 
+/* ---------- case photos & videos (Google Drive via Apps Script) ---------- */
+const PHOTO_API = "https://script.google.com/macros/s/AKfycbz_b9vXJQvWzF8j543f_sXQjx0VUfDmhxHmrHepEOI4_X-DErJUxICmKiFoLkhHvmE/exec";
+const DRIVE_USER = "bhopal@ueaa.co.in";
+const THUMB = 480;
+const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const phBtn = c => `<button class="phb${c.pc ? " has" : ""}" data-photo="${esc(c.id)}" title="Photos" tabindex="-1">${CAM}${c.pc ? `<span>${c.pc}</span>` : ""}</button>`;
+const P = {c: null, folder: null, files: [], sel: new Set(), thumbs: new Map(), big: new Map(), lists: new Map(), mode: "grid", busy: false, vi: -1, bin: []};
+
+/* small browser cache, so a case opened again shows at once */
+const IDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((ok, bad) => { const r = indexedDB.open("uea-photos", 1); r.onupgradeneeded = () => r.result.createObjectStore("t"); r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); }));
+  return {
+    async get(k){ try { const d = await open(); return await new Promise(ok => { const q = d.transaction("t").objectStore("t").get(k); q.onsuccess = () => ok(q.result ? q.result.v : null); q.onerror = () => ok(null); }); } catch(e){ return null; } },
+    async set(k, v){ try { const d = await open(); d.transaction("t", "readwrite").objectStore("t").put({v, at: Date.now()}, k); } catch(e){} },
+    async clean(){ try { const d = await open(), now = Date.now(); const cur = d.transaction("t", "readwrite").objectStore("t").openCursor();
+      cur.onsuccess = () => { const c = cur.result; if (!c) return; const age = now - (c.value.at || 0), big = String(c.key).startsWith("b:");
+        if (age > (big ? 4 : 45) * 86400000) c.delete(); c.continue(); }; } catch(e){} }
+  };
+})();
+let idbCleaned = false;
+
+async function papi(action, data){
+  const u = auth.currentUser; if (!u) throw new Error("Please log in again");
+  const token = await u.getIdToken();
+  const res = await fetch(PHOTO_API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({action, token, ...data})});
+  if (!res.ok) throw new Error("Photo server error " + res.status);
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || "Photo server error");
+  return j;
+}
+const pFolderName = c => {
+  const ref2 = c.code || c.req || c.app;
+  const d = /^\d{4}-\d{2}-\d{2}/.test(c.date || "") ? new Date(c.date.slice(0,10)) : null;
+  const tag = ref2 ? ref2 : d ? d.toLocaleDateString("en-GB", {day: "2-digit", month: "short"}) : "";
+  return (c.name || "").trim() + (tag ? " - " + tag : "");
+};
+const pMonth = c => /^\d{4}-\d{2}/.test(c.date || "") ? c.date.slice(0,7) : (c.carry || VM);
+const pFmt = iso => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleDateString("en-IN", {day: "2-digit", month: "short"}) + ", " + d.toLocaleTimeString("en-IN", {hour: "2-digit", minute: "2-digit"}); };
+const pImgs = () => P.files.filter(f => !f.video);
+function pSaveCount(){
+  if (!P.c) return;
+  const n = P.files.length, c = cases.find(x => x.id === P.c.id);
+  if (c) c.pc = n;
+  P.lists.set(P.c.id, P.files.slice());
+  update(ref(db, `cases/${VM}/${P.c.id}`), {pc: n, photoFolderId: P.folder}).catch(() => {});
+  const b = document.querySelector(`#gw .phb[data-photo="${CSS.escape(P.c.id)}"]`);
+  if (b){ b.classList.toggle("has", n > 0); b.innerHTML = CAM + (n ? `<span>${n}</span>` : ""); }
+}
+async function pPutThumb(id, d){ if (!d) return; P.thumbs.set(id, d); IDB.set("t:" + id, d); }
+async function pPutBig(id, d){ if (!d) return; P.big.set(id, d); IDB.set("b:" + id, d); }
+async function pFromCache(files){
+  await Promise.all(files.map(async f => {
+    if (!P.thumbs.has(f.id)){ const t = await IDB.get("t:" + f.id); if (t) P.thumbs.set(f.id, t); }
+    if (!f.video && !P.big.has(f.id)){ const b = await IDB.get("b:" + f.id); if (b) P.big.set(f.id, b); }
+  }));
+}
+
+async function openPhotos(id){
+  const c = cases.find(x => x.id === id); if (!c) return;
+  if (!(c.name || "").trim()) return toast("Type the case name first");
+  hideMenu(); hideTip();
+  if (!idbCleaned){ idbCleaned = true; IDB.clean(); }
+  Object.assign(P, {c, folder: c.photoFolderId || null, files: [], sel: new Set(), mode: "grid"});
+  $("pTitle").textContent = c.name;
+  $("pSub").textContent = [c.bank, mLabel(VM, 1), c.code || c.req || c.app, c.asg].filter(Boolean).join(" · ");
+  $("pBinBtn").classList.toggle("hide", ME.role !== "admin");
+  $("pmod").classList.add("on");
+  const cached = P.lists.get(c.id);
+  if (cached){ P.files = cached.slice(); await pFromCache(P.files); pRender(); }
+  else pMsg("Opening photos…");
+  try {
+    if (!P.folder){
+      const f = await papi("folder", {caseId: c.id, bank: c.bank, month: pMonth(c), name: pFolderName(c)});
+      if (P.c !== c) return;
+      P.folder = f.id;
+      update(ref(db, `cases/${VM}/${c.id}`), {photoFolderId: f.id}).catch(() => {});
+    }
+    await pLoad();
+  } catch (e){ if (!cached) pMsg("Could not open photos: " + e.message); else toast("Could not refresh: " + e.message); }
+}
+async function pLoad(){
+  const c = P.c;
+  const r = await papi("list", {folderId: P.folder, withThumbs: 12, size: THUMB});
+  if (P.c !== c) return;
+  P.files = r.files || [];
+  P.sel = new Set([...P.sel].filter(id => P.files.some(f => f.id === id)));
+  Object.entries(r.thumbs || {}).forEach(([id, d]) => pPutThumb(id, d));
+  await pFromCache(P.files);
+  if (P.mode === "grid") pRender();
+  pSaveCount(); pThumbs();
+}
+function pMsg(m){ $("pBody").innerHTML = `<div class="pmsg">${esc(m)}</div>`; $("pCnt").textContent = ""; ["pDel","pAll","pPlay","pZip"].forEach(i => $(i).classList.add("hide")); }
+function pBar(){
+  const n = P.files.length, s = P.sel.size;
+  $("pUp").classList.remove("hide"); $("pBack").classList.add("hide");
+  $("pBinBtn").classList.toggle("hide", ME.role !== "admin");
+  $("pPlay").classList.toggle("hide", !pImgs().length);
+  $("pAll").classList.toggle("hide", !n);
+  $("pZip").classList.toggle("hide", !pImgs().length);
+  $("pZip").textContent = s ? `Download selected (${s})` : "Download all";
+  $("pAll").textContent = s && s === n ? "Clear selection" : "Select all";
+  $("pDel").classList.toggle("hide", !s);
+  $("pDel").textContent = `Delete selected (${s})`;
+  $("pCnt").textContent = n ? (s ? `${s} of ${n} selected` : `${n} file${n > 1 ? "s" : ""}`) : "";
+}
+function pRender(){
+  P.mode = "grid"; pBar();
+  const tiles = P.files.map((f, i) => {
+    const t = P.thumbs.get(f.id);
+    return `<div class="pt${P.sel.has(f.id) ? " sel" : ""}" data-pi="${i}" title="${esc(f.name)} · ${esc(f.by)} · ${esc(pFmt(f.at))}">${t ? `<img src="${t}" alt="" loading="lazy">` : `<div class="ld">${f.video ? "" : "Loading…"}</div>`}${f.video ? '<span class="vb">▶</span>' : ""}<span class="ck" data-pck="${i}" title="Select">${P.sel.has(f.id) ? "✓" : ""}</span><span class="nm">${esc(f.name)}</span></div>`;
+  }).join("");
+  $("pBody").innerHTML = `<div class="pgrid">${tiles}<div class="pdrop" id="pDrop"><div><b>+ Add photos / videos</b>Click or drop files here</div></div></div>`;
+}
+function pSelUI(){
+  document.querySelectorAll("#pBody .pt[data-pi]").forEach(el => { const f = P.files[+el.dataset.pi]; const on = f && P.sel.has(f.id); el.classList.toggle("sel", !!on); el.querySelector(".ck").textContent = on ? "✓" : ""; });
+  pBar();
+}
+let pThumbRun = 0;
+async function pThumbs(){
+  const run = ++pThumbRun, c = P.c;
+  const need = P.files.filter(f => !P.thumbs.has(f.id)).map(f => f.id);
+  for (let i = 0; i < need.length; i += 12){
+    if (run !== pThumbRun || P.c !== c) return;
+    try {
+      const r = await papi("thumbs", {ids: need.slice(i, i + 12), folderId: P.folder, size: THUMB});
+      Object.entries(r.thumbs || {}).forEach(([id, d]) => pPutThumb(id, d));
+    } catch (e){}
+    pRefreshTiles();
+  }
+  pPrefetch(run, c);
+}
+/* big photos in the background, so clicking one opens at once */
+async function pPrefetch(run, c){
+  const need = pImgs().filter(f => !P.big.has(f.id)).map(f => f.id);
+  for (let i = 0; i < need.length; i += 2){
+    if (run !== pThumbRun || P.c !== c) return;
+    await pGetBig(need.slice(i, i + 2));
+  }
+}
+const bigWait = new Map();
+function pGetBig(ids){
+  ids = ids.filter(id => !P.big.has(id));
+  const fresh = ids.filter(id => !bigWait.has(id));
+  if (fresh.length){
+    const p = papi("images", {ids: fresh, folderId: P.folder})
+      .then(r => { Object.entries(r.images || {}).forEach(([id, d]) => pPutBig(id, d)); })
+      .catch(() => {}).finally(() => fresh.forEach(id => bigWait.delete(id)));
+    fresh.forEach(id => bigWait.set(id, p));
+  }
+  return Promise.all(ids.map(id => bigWait.get(id)));
+}
+function pRefreshTiles(){
+  if (P.mode === "grid") document.querySelectorAll("#pBody .pt[data-pi]").forEach(el => {
+    const f = P.files[+el.dataset.pi], t = f && P.thumbs.get(f.id);
+    if (t && !el.querySelector("img")){ const ld = el.querySelector(".ld"); if (ld) ld.remove(); el.insertAdjacentHTML("afterbegin", `<img src="${t}" alt="">`); }
+  });
+  if ($("pView").classList.contains("on")) pStrip(true);
+}
+
+/* upload: photos are made smaller in the browser; videos go in 4 MB pieces */
+function pShrink(file){
+  return new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = async () => {
+      const tc = document.createElement("canvas"), ts = Math.min(1, THUMB / Math.max(img.width, img.height));
+      tc.width = Math.round(img.width * ts); tc.height = Math.round(img.height * ts);
+      tc.getContext("2d").drawImage(img, 0, 0, tc.width, tc.height);
+      const thumb = tc.toDataURL("image/jpeg", 0.82);
+      let data;
+      if (/^image\/jpe?g$/.test(file.type) && file.size <= 8 * 1024 * 1024){
+        data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });   /* original, full quality */
+      } else {
+        const s = Math.min(1, 3000 / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        data = cv.toDataURL("image/jpeg", 0.92);
+      }
+      URL.revokeObjectURL(url);
+      ok({data, thumb});
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); bad(new Error("not a readable photo")); };
+    img.src = url;
+  });
+}
+const b64 = buf => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+async function pVideo(file, onPart){
+  const total = file.size, CH = 4 * 1024 * 1024;
+  if (total > 300 * 1024 * 1024) throw new Error("bigger than 300 MB");
+  const st = await papi("vstart", {folderId: P.folder, name: file.name, mime: file.type || "video/mp4", total});
+  for (let start = 0; start < total; start += CH){
+    const part = await file.slice(start, Math.min(total, start + CH)).arrayBuffer();
+    const r = await papi("vchunk", {session: st.session, start, total, data: b64(part)});
+    onPart(Math.min(total, start + CH) / total);
+    if (r.done) return r.file;
+  }
+  throw new Error("upload did not finish");
+}
+async function pUpload(list){
+  const files = [...list].filter(f => /^(image|video)\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|mp4|mov|3gp|webm)$/i.test(f.name));
+  if (!files.length) return toast("Only photos and videos can be uploaded");
+  if (P.busy || !P.folder) return;
+  P.busy = true; const c = P.c; let done = 0, fail = 0, vids = 0;
+  const bar = $("pProg"), fill = bar.querySelector("i"); bar.classList.add("on"); fill.style.width = "0%";
+  for (const file of files){
+    const k = done + fail, isV = /^video\//.test(file.type) || /\.(mp4|mov|3gp|webm)$/i.test(file.name);
+    $("pCnt").textContent = `Uploading ${k + 1} of ${files.length}${isV ? " (video)" : ""}…`;
+    try {
+      let f;
+      if (isV){
+        f = await pVideo(file, part => { fill.style.width = Math.round((k + part) / files.length * 100) + "%"; });
+        vids++;
+      } else {
+        const s = await pShrink(file);
+        const r = await papi("upload", {folderId: P.folder, name: file.name.replace(/\.[^.]+$/, "") + ".jpg", data: s.data});
+        f = r.file; pPutThumb(f.id, s.thumb); pPutBig(f.id, s.data);
+      }
+      if (P.c === c){ P.files.push(f); if (P.mode === "grid") pRender(); }
+      done++;
+    } catch (e){ fail++; console.warn("upload", file.name, e); toast(`${file.name}: ${e.message}`); }
+    fill.style.width = Math.round((done + fail) / files.length * 100) + "%";
+  }
+  P.busy = false; setTimeout(() => bar.classList.remove("on"), 600);
+  if (P.c === c){ pSaveCount(); if (P.mode === "grid") pRender(); if (vids) setTimeout(() => P.c === c && pThumbs(), 15000); }
+  if (done) logIt("photo+", c, "photos", "", `${done} file${done > 1 ? "s" : ""}`);
+  toast(fail ? `${done} uploaded, ${fail} failed` : `${done} file${done > 1 ? "s" : ""} uploaded`);
+}
+
+/* download all photos of the case as one zip */
+const loadLib = (url, name) => window[name] ? Promise.resolve(window[name]) : new Promise((ok, bad) => {
+  const s = document.createElement("script"); s.src = url; s.onload = () => ok(window[name]); s.onerror = () => bad(new Error(name + " did not load")); document.head.appendChild(s);
+});
+async function pZipAll(){
+  const imgs = pImgs(), c = P.c; if (!imgs.length || P.busy) return;
+  const list = P.sel.size ? imgs.filter(f => P.sel.has(f.id)) : imgs;
+  P.busy = true; const bar = $("pProg"), fill = bar.querySelector("i"); bar.classList.add("on"); fill.style.width = "0%";
+  try {
+    const JSZip = await loadLib("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js", "JSZip"), zip = new JSZip(), used = new Set();
+    for (let i = 0; i < list.length; i += 2){
+      if (P.c !== c) throw new Error("closed");
+      await pGetBig(list.slice(i, i + 2).map(f => f.id));
+      list.slice(i, i + 2).forEach(f => {
+        const d = P.big.get(f.id); if (!d) return;
+        let nm = f.name.replace(/[\\/:*?"<>|]/g, " "), n = 2; while (used.has(nm)) nm = nm.replace(/(\.[^.]+)?$/, ` (${n++})$1`); used.add(nm);
+        zip.file(nm, d.split(",")[1], {base64: true});
+      });
+      $("pCnt").textContent = `Preparing download ${Math.min(i + 2, list.length)} of ${list.length}…`;
+      fill.style.width = Math.round(Math.min(i + 2, list.length) / list.length * 100) + "%";
+    }
+    const blob = await zip.generateAsync({type: "blob"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${pFolderName(c).replace(/[\\/:*?"<>|]/g, " ")}.zip`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    logIt("photo↓", c, "photos", "", `${list.length} photo${list.length > 1 ? "s" : ""}`);
+    toast(`${list.length} photo${list.length > 1 ? "s" : ""} downloaded${P.files.some(f => f.video) ? " (videos open from the viewer)" : ""}`);
+  } catch (e){ if (e.message !== "closed") toast("Download failed: " + e.message); }
+  P.busy = false; setTimeout(() => bar.classList.remove("on"), 600); if (P.mode === "grid") pBar();
+}
+
+/* delete: only selected files, after "Are you sure" — they go to the Recycle Bin */
+function pDelete(){
+  const ids = [...P.sel]; if (!ids.length) return;
+  const n = ids.length, c = P.c;
+  confirmBox(`Are you sure, ${ME.name}?`, `Delete ${n} selected file${n > 1 ? "s" : ""} from ${c.name}? They go to the Recycle Bin. Admin can restore them for 60 days. Your name is saved in the activity log.`, async () => {
+    try {
+      $("pCnt").textContent = "Deleting…";
+      const names = P.files.filter(f => ids.includes(f.id)).map(f => f.name);
+      await papi("delete", {ids, caseName: c.name});
+      P.files = P.files.filter(f => !ids.includes(f.id)); P.sel.clear();
+      pSaveCount(); pRender();
+      logIt("photo-", c, "photos", names.join(", "), "");
+      toast(`${n} file${n > 1 ? "s" : ""} moved to Recycle Bin`);
+    } catch (e){ toast("Not deleted: " + e.message); pRender(); }
+  });
+}
+
+/* admin: recycle bin */
+async function pShowBin(){
+  P.mode = "bin";
+  ["pUp","pDel","pBinBtn","pAll","pPlay","pZip"].forEach(i => $(i).classList.add("hide"));
+  pMsg("Loading deleted photos…"); $("pBack").classList.remove("hide");
+  try {
+    const r = await papi("bin", {}); P.bin = r.files || [];
+    if (P.mode !== "bin") return;
+    $("pCnt").textContent = `${P.bin.length} in Recycle Bin`;
+    $("pBody").innerHTML = P.bin.length ? `<table class="pbin"><thead><tr><th>File</th><th>Case</th><th>Deleted by</th><th>When</th><th></th></tr></thead><tbody>${
+      P.bin.map((f, i) => `<tr><td>${esc(f.name)}</td><td>${esc(f.caseName)}</td><td><b>${esc(f.by)}</b></td><td>${esc(pFmt(f.at))}</td><td><button class="mb" data-prs="${i}">Restore</button></td></tr>`).join("")
+    }</tbody></table>` : '<div class="pmsg">Recycle Bin is empty.</div>';
+  } catch (e){ pMsg("Could not load: " + e.message); }
+}
+async function pRestore(i){
+  const f = P.bin[i]; if (!f) return;
+  try {
+    await papi("restore", {ids: [f.id]});
+    logIt("photo~", {bank: "", name: f.caseName}, "photos", "", f.name);
+    toast("Restored"); P.lists.clear();
+    await pShowBin();
+  } catch (e){ toast("Not restored: " + e.message); }
+}
+
+/* ---------- big viewer: fade, slideshow, zoom, filmstrip ---------- */
+const V = {play: false, timer: 0, z: {s: 1, x: 0, y: 0}, drag: null, alt: false};
+function openViewer(i, play){
+  $("pView").classList.add("on");
+  const pv = $("pView"); if (pv.requestFullscreen && !document.fullscreenElement) pv.requestFullscreen().catch(() => {});
+  pStrip();
+  pShow(i, false);
+  if (play) pPlay(true);
+}
+function pShow(i, fade){
+  const f = P.files[i]; if (!f) return;
+  P.vi = i; V.z = {s: 1, x: 0, y: 0};
+  $("pvName").textContent = `${f.name} · ${i + 1} / ${P.files.length}`;
+  $("pvInfo").textContent = `Uploaded by ${f.by}${f.at ? " · " + pFmt(f.at) : ""}`;
+  $("pvDl").classList.toggle("hide", !!f.video);
+  const stage = $("pvStage"); stage.classList.remove("zoom");
+  const layer = document.createElement("div"); layer.className = "pvl" + (V.play ? " kb" + ((V.alt = !V.alt) ? " alt" : "") : "");
+  if (f.video){
+    layer.innerHTML = `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/preview?authuser=${encodeURIComponent(DRIVE_USER)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  } else {
+    const src = P.big.get(f.id) || P.thumbs.get(f.id);
+    layer.innerHTML = src ? `<div class="zw"><img src="${src}" alt=""></div>` : '<span class="ld">Loading…</span>';
+    if (!P.big.has(f.id)) pGetBig([f.id]).then(() => {
+      const d = P.big.get(f.id); if (!d || P.vi !== i) return;
+      const im = layer.querySelector("img"); if (im) im.src = d; else layer.innerHTML = `<div class="zw"><img src="${d}" alt=""></div>`;
+    });
+    const nx = pImgs().map(x => x.id), at = nx.indexOf(f.id);
+    pGetBig([nx[at + 1], nx[at + 2], nx[at - 1]].filter(Boolean));
+  }
+  stage.querySelectorAll(".pvl").forEach(o => { o.classList.remove("on"); setTimeout(() => o.remove(), fade ? 750 : 0); });
+  stage.appendChild(layer);
+  if (fade) requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add("on"))); else layer.classList.add("on");
+  document.querySelectorAll("#pvStrip button").forEach(b => b.classList.toggle("on", +b.dataset.vi === i));
+  const cur = document.querySelector(`#pvStrip button[data-vi="${i}"]`); if (cur) cur.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"});
+}
+function pStrip(soft){
+  const box = $("pvStrip");
+  if (soft){ box.querySelectorAll("button").forEach(b => { const f = P.files[+b.dataset.vi], t = f && P.thumbs.get(f.id); if (t && !b.querySelector("img")) b.insertAdjacentHTML("afterbegin", `<img src="${t}" alt="">`); }); return; }
+  box.innerHTML = P.files.map((f, i) => { const t = P.thumbs.get(f.id); return `<button data-vi="${i}" class="${i === P.vi ? "on" : ""}" title="${esc(f.name)}">${t ? `<img src="${t}" alt="">` : ""}${f.video ? "<i>▶</i>" : ""}</button>`; }).join("");
+}
+function pStep(d, fade){
+  if (!P.files.length) return;
+  let i = P.vi;
+  for (let k = 0; k < P.files.length; k++){ i = (i + d + P.files.length) % P.files.length; if (!V.play || !P.files[i].video) break; }
+  pShow(i, fade);
+}
+function pPlay(on){
+  V.play = on; clearInterval(V.timer);
+  $("pvPlay").textContent = on ? "❚❚ Pause" : "▶ Play"; $("pvPlay").classList.toggle("on", on);
+  if (on){
+    if (P.files[P.vi] && P.files[P.vi].video) pStep(1, true);
+    else { const l = $("pvStage").querySelector(".pvl.on"); if (l) l.classList.add("kb"); }
+    V.timer = setInterval(() => pStep(1, true), 3000);
+  }
+}
+function closeViewer(){ pPlay(false); $("pView").classList.remove("on"); $("pvStage").innerHTML = ""; P.vi = -1; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && $("pView").classList.contains("on")) closeViewer(); });
+function closePhotos(){ closeViewer(); $("pmod").classList.remove("on"); pThumbRun++; P.c = null; }
+function pZoomApply(){
+  const zw = $("pvStage").querySelector(".pvl.on .zw"); if (!zw) return;
+  zw.style.transform = `translate(${V.z.x}px,${V.z.y}px) scale(${V.z.s})`;
+  $("pvStage").classList.toggle("zoom", V.z.s > 1);
+}
+function pZoomAt(ns, cx, cy){
+  const zw = $("pvStage").querySelector(".pvl.on .zw"); if (!zw) return;
+  if (V.play) pPlay(false);
+  const im = zw.querySelector("img"); if (im) im.style.animation = "none";
+  ns = Math.max(1, Math.min(6, ns));
+  const r = zw.getBoundingClientRect(), ox = r.left - V.z.x, oy = r.top - V.z.y;
+  const px = (cx - r.left) / V.z.s, py = (cy - r.top) / V.z.s;
+  V.z.x = cx - ox - px * ns; V.z.y = cy - oy - py * ns; V.z.s = ns;
+  if (ns === 1){ V.z.x = 0; V.z.y = 0; }
+  pZoomApply();
+}
+$("pvStage").addEventListener("wheel", e => { if (!$("pvStage").querySelector(".pvl.on .zw")) return; e.preventDefault(); pZoomAt(V.z.s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, {passive: false});
+$("pvStage").addEventListener("dblclick", e => pZoomAt(V.z.s > 1 ? 1 : 2.5, e.clientX, e.clientY));
+$("pvStage").addEventListener("mousedown", e => { if (V.z.s <= 1) return; e.preventDefault(); V.drag = {x: e.clientX - V.z.x, y: e.clientY - V.z.y}; $("pvStage").classList.add("drag"); });
+document.addEventListener("mousemove", e => { if (!V.drag) return; V.z.x = e.clientX - V.drag.x; V.z.y = e.clientY - V.drag.y; pZoomApply(); });
+document.addEventListener("mouseup", () => { if (V.drag){ V.drag = null; $("pvStage").classList.remove("drag"); } });
+
+$("pClose").addEventListener("click", closePhotos);
+$("pmod").addEventListener("click", e => { if (e.target.id === "pmod") closePhotos(); });
+$("pUp").addEventListener("click", () => $("pFile").click());
+$("pFile").addEventListener("change", e => { const f = e.target.files; if (f && f.length) pUpload(f); e.target.value = ""; });
+$("pDel").addEventListener("click", pDelete);
+$("pAll").addEventListener("click", () => { if (P.sel.size === P.files.length) P.sel.clear(); else P.files.forEach(f => P.sel.add(f.id)); pSelUI(); });
+$("pPlay").addEventListener("click", () => { const i = P.files.findIndex(f => !f.video); if (i >= 0) openViewer(i, true); });
+$("pBinBtn").addEventListener("click", pShowBin);
+$("pZip").addEventListener("click", pZipAll);
+$("pBack").addEventListener("click", () => { pRender(); pLoad().catch(() => {}); });
+$("pBody").addEventListener("click", e => {
+  const rs = e.target.closest("[data-prs]"); if (rs) return pRestore(+rs.dataset.prs);
+  if (e.target.closest("#pDrop")) return $("pFile").click();
+  const ck = e.target.closest("[data-pck]");
+  if (ck){ const f = P.files[+ck.dataset.pck]; if (!f) return; P.sel.has(f.id) ? P.sel.delete(f.id) : P.sel.add(f.id); return pSelUI(); }
+  const t = e.target.closest("[data-pi]"); if (t) openViewer(+t.dataset.pi, false);
+});
+["dragenter","dragover"].forEach(ev => $("pBody").addEventListener(ev, e => { if (P.mode !== "grid") return; e.preventDefault(); $("pBody").classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => $("pBody").addEventListener(ev, e => { e.preventDefault(); $("pBody").classList.remove("drag"); }));
+$("pBody").addEventListener("drop", e => { if (P.mode === "grid" && e.dataTransfer.files.length) pUpload(e.dataTransfer.files); });
+$("pvClose").addEventListener("click", closeViewer);
+$("pvPrev").addEventListener("click", () => { pPlay(false); pStep(-1, false); });
+$("pvNext").addEventListener("click", () => { pPlay(false); pStep(1, false); });
+$("pvPlay").addEventListener("click", () => pPlay(!V.play));
+$("pvStrip").addEventListener("click", e => { const b = e.target.closest("[data-vi]"); if (b){ pPlay(false); pShow(+b.dataset.vi, false); } });
+$("pvDl").addEventListener("click", async () => {
+  const f = P.files[P.vi]; if (!f || f.video) return;
+  if (!P.big.has(f.id)) await pGetBig([f.id]);
+  const d = P.big.get(f.id) || P.thumbs.get(f.id); if (!d) return;
+  const a = document.createElement("a"); a.href = d; a.download = f.name.replace(/\.[^.]+$/, "") + ".jpg"; a.click();
+});
+document.addEventListener("keydown", e => {
+  if ($("modal").classList.contains("on")) return;
+  if ($("pView").classList.contains("on")){
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowLeft"){ pPlay(false); pStep(-1, false); }
+    else if (e.key === "ArrowRight"){ pPlay(false); pStep(1, false); }
+    else if (e.key === " "){ e.preventDefault(); pPlay(!V.play); }
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  } else if ($("pmod").classList.contains("on") && e.key === "Escape") closePhotos();
+}, true);
+
+/* ---------- admin: download data as Excel / CSV ---------- */
+const XCOLS = [["Month",c => mLabel(c._m)],["Bank",c => c.bank],["Case name",c => c.name],["Property code",c => c.code],["Case type",c => c.ctype],["Req ID",c => c.req],["App no.",c => c.app],
+  ["Initiation date",c => fmtDate(c.date)],["Assigned to",c => c.asg],["Status",c => c.st],["Payment status",c => c.pay],["Remark",c => c.rem],["Location",c => c.loc],
+  ["Bank name",c => c.client],["Area",c => c.area],["Carried from",c => c.carry ? mLabel(c.carry) : ""],["Photos",c => c.pc || 0],["Last updated by",c => c.u]];
+const XW = {"c-name":30,"c-date":22,"c-asg":18,"c-st":8,"c-rem":36,"c-loc":28,"c-sm":17,"c-pay":24};
+const XFILL = {S:"FFCAF1D8", Q:"FFEFCA67", N:"FFF8B0B0", P:null}, XPINK = "FFFAC4E1", XINK = {S:"FF15803D", Q:"FF854D0E", N:"FFB91C1C"};
+async function exportCases(scope){
+  const s = await get(ref(db, scope === "all" ? "cases" : `cases/${scope}`)); const rows = [];
+  const add = (m, snap) => snap.forEach(ch => { rows.push({...ch.val(), id: ch.key, _m: m}); });
+  if (scope === "all") s.forEach(ms => add(ms.key, ms)); else add(scope, s);
+  const bi = b => { const i = BANKS.indexOf(b); return i < 0 ? 999 : i; };
+  rows.sort((a, b) => a._m.localeCompare(b._m) || bi(a.bank) - bi(b.bank) || (a.o || 0) - (b.o || 0));
+  return rows;
+}
+function xSheet(wb, name, heads, widths, list, rowFn){
+  const ws = wb.addWorksheet(name, {views: [{state: "frozen", ySplit: 1}]});
+  ws.columns = heads.map((h, i) => ({header: h, width: widths[i]}));
+  const hr = ws.getRow(1); hr.height = 22;
+  hr.eachCell(c => { c.font = {bold: true, color: {argb: "FF1E1B4B"}}; c.fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FFE0E7FF"}}; c.alignment = {vertical: "middle"}; c.border = {bottom: {style: "thin", color: {argb: "FF818CF8"}}}; });
+  list.forEach((c, i) => {
+    const r = ws.addRow(rowFn(c, i)), fill = c.pink ? XPINK : XFILL[c.st];
+    r.eachCell({includeEmpty: true}, (cell, col) => {
+      if (fill) cell.fill = {type: "pattern", pattern: "solid", fgColor: {argb: fill}};
+      cell.border = {bottom: {style: "hair", color: {argb: "FFCBD5E1"}}, right: {style: "hair", color: {argb: "FFCBD5E1"}}};
+      if (heads[col - 1] === "Status"){ cell.alignment = {horizontal: "center"}; cell.font = {bold: true, color: {argb: XINK[c.st] || "FF0F172A"}}; }
+    });
+  });
+  ws.autoFilter = {from: {row: 1, column: 1}, to: {row: 1, column: heads.length}};
+}
+async function exportData(kind, scope){
+  if (!ME || ME.role !== "admin") return;
+  toast("Preparing file…");
+  try {
+    const rows = await exportCases(scope);
+    if (!rows.length) return toast("No data to download");
+    const all = scope === "all", tag = (all ? "All months" : mLabel(scope)).replace(/\s+/g, "-"), day = new Date().toISOString().slice(0,10);
+    const name = `UEA-Task-Sheet_${tag}_${day}`;
+    const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name + ext; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000); };
+    if (kind === "csv"){
+      const H = XCOLS.map(x => x[0]), q2 = v => { const t = String(v ?? ""); return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+      save(new Blob(["﻿" + [H.join(","), ...rows.map(c => XCOLS.map(([, fn]) => q2(fn(c))).join(","))].join("\r\n")], {type: "text/csv;charset=utf-8"}), ".csv");
+    } else {
+      const EJ = await loadLib("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js", "ExcelJS"), wb = new EJ.Workbook();
+      wb.creator = "UE&A Daily Task Sheet";
+      /* one sheet per bank, same columns as that bank's sheet on the site */
+      const banks = [...new Set(rows.map(r => r.bank))].sort((a, b) => { const x = BANKS.indexOf(a), y = BANKS.indexOf(b); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y); });
+      const used = new Set();
+      banks.forEach(b => {
+        const C = cols(b), list = rows.filter(r => r.bank === b);
+        let nm = String(b || "No bank").replace(/[\\/?*[\]:]/g, " ").slice(0, 31), n = 2; while (used.has(nm)) nm = nm.slice(0, 28) + " " + n++; used.add(nm);
+        const heads = ["#", ...(all ? ["Month"] : []), ...C.map(x => x[1]), "Photos"];
+        const widths = [5, ...(all ? [15] : []), ...C.map(x => XW[x[2]] || 16), 8];
+        xSheet(wb, nm, heads, widths, list, (c, i) => [i + 1, ...(all ? [mLabel(c._m)] : []), ...C.map(([k]) => k === "date" ? fmtDate(c.date) : (c[k] ?? "")), c.pc || 0]);
+      });
+      /* everything together at the end */
+      xSheet(wb, "All cases", ["#", ...XCOLS.map(x => x[0])], [5, 15, 18, 30, 15, 13, 15, 15, 22, 18, 8, 24, 36, 28, 18, 10, 15, 8, 16], rows, (c, i) => [i + 1, ...XCOLS.map(([, fn]) => fn(c) ?? "")]);
+      const buf = await wb.xlsx.writeBuffer();
+      save(new Blob([buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), ".xlsx");
+    }
+    logIt("export", {bank: ""}, "", all ? "All months" : mLabel(scope), kind.toUpperCase());
+    toast(`${rows.length} cases downloaded`);
+  } catch (e){ toast("Download failed: " + e.message); }
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-exp]"); if (!b) return; e.preventDefault(); exportData(b.dataset.exp, ($("expScope") || {}).value || VM); });
+
 /* ---- Team page ---- */
 const fmtTime = ms => { if (!ms) return ""; const d = new Date(ms); return d.toLocaleDateString("en-IN", {day:"2-digit", month:"short"}) + " " + d.toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"}); };
 const FLABEL = {name:"Case name",code:"Property code",ctype:"Case type",req:"Req ID",app:"App no.",date:"Date",asg:"Assigned to",st:"Status",pay:"Payment",rem:"Remark",loc:"Location",client:"Bank name",area:"Area",pink:"Colour"};
@@ -1342,7 +1941,7 @@ function renderTeam(){
   const partial = !FRESH && document.getElementById("teamPage");
   const users = Object.entries(USERS).sort((a,b) => (a[1].role === "admin" ? 0 : 1) - (b[1].role === "admin" ? 0 : 1) || String(a[1].name).localeCompare(b[1].name));
   const online = new Set(Object.keys(PRES));
-  const act = {edit:"edited", add:"added a row", delete:"deleted a row", restore:"restored a row", color:"changed colour", bank:"added bank", month:"opened month", import:"imported data", user:"changed team"};
+  const act = {edit:"edited", add:"added a row", delete:"deleted a row", restore:"restored a row", color:"changed colour", bank:"added bank", month:"opened month", import:"imported data", user:"changed team", "photo+":"added photos", "photo-":"deleted photos", "photo~":"restored photo", "photo↓":"downloaded photos", export:"downloaded data"};
   const rowsHtml = users.map(([uid,u]) => `<tr><td><div class="bk"><i style="--c:${colorOf(uid)}">${esc(String(u.name||"?").slice(0,2).toUpperCase())}</i>${esc(u.name)}${online.has(uid) ? '<span class="on-dot" title="Online"></span>' : ""}</div></td><td style="text-align:left">${esc(u.email||"")}</td>
         <td>${u.role === "admin" ? '<span class="pill pS">Admin</span>' : '<span class="pill pP">Staff</span>'}</td>
         <td>${u.active ? '<span class="pill pS">Active</span>' : '<span class="pill pN">Off</span>'}</td>
@@ -1367,6 +1966,8 @@ function renderTeam(){
         <div class="frow col"><input id="pwOld" type="password" placeholder="Current password" required><input id="pwNew" type="password" placeholder="New password (min 6)" required minlength="6"><button class="btn home" type="submit">Change password</button></div><div class="err" id="pwErr"></div></form>
       ${admin ? `<form class="pan glass" id="impForm"><h4>Import data from file</h4><p class="s">One-time upload of the Oct + Nov 2026 sheet data (uea_seed_oct_nov.json). Running it again only overwrites the same rows.</p>
         <div class="frow col"><input type="file" id="impFile" accept=".json,application/json"><button class="btn" type="submit">Import</button></div><div class="err" id="impErr" style="color:var(--mut)">${esc(impMsg)}</div></form>` : ""}
+      ${admin ? `<form class="pan glass" id="expForm" onsubmit="return false"><h4>Download data</h4><p class="s">Excel: one sheet per bank with the same columns and colours as the site, plus an All cases sheet. CSV: all cases in one file.</p>
+        <div class="frow col"><select id="expScope">${months.slice().reverse().map(m => `<option value="${m}"${m === VM ? " selected" : ""}>${esc(mLabel(m))}</option>`).join("")}<option value="all">All months</option></select><div style="display:flex;gap:8px"><button class="btn home" type="button" data-exp="xlsx">Excel</button><button class="btn" type="button" data-exp="csv">CSV</button></div></div></form>` : ""}
     </div>
     ${admin ? `<div class="sec"><h3>Activity log</h3><span>Last <b id="logCount">${LOG.length}</b> changes, newest first · updates live</span></div>
     <div class="pan glass"><div style="overflow-x:auto"><table class="oc"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Bank</th><th>Case</th><th>Field</th><th>From</th><th>To</th></tr></thead><tbody id="logRows">${logHtml}</tbody></table></div></div>` : ""}
