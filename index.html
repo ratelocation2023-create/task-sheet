@@ -506,6 +506,59 @@ tr:hover .phb,.phb:focus-visible{opacity:1}
 .mblock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:28px;text-align:center;background:linear-gradient(135deg,#eef2ff,#ecfeff);font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f172a}
 .mblock b{display:block;font-size:22px;margin:14px 0 8px}
 .mblock p{margin:0;color:#64748b;font-size:15px;line-height:1.5}
+
+/* ===== Submission Tree (Ctrl + click on Req ID) — branch view ===== */
+body.tctrl input[data-k="req"][data-tree]{cursor:pointer!important}
+.tmod{position:fixed;inset:0;z-index:62;display:none;place-items:center;padding:20px;background:rgba(15,23,42,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tmod.on{display:grid}
+.tbox{width:min(1180px,100%);max-height:min(940px,100%);border-radius:28px;padding:20px 24px 0;display:flex;flex-direction:column;gap:8px;overflow:hidden;
+  background:linear-gradient(180deg,#f0f9ff 0%,#f7fee7 72%,#ecfccb 100%)!important;animation:pop .5s var(--spring)}
+.tbox .phd h4{display:flex;align-items:center;gap:10px}
+.tbox .phd h4 .tic{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#dcfce7,#bbf7d0);font-size:19px}
+.tbody{flex:1;min-height:0;overflow:auto;margin:0 -24px;padding:0}
+.tsec{padding:0 24px}
+.tsec+.tsec{border-top:1px dashed rgba(15,23,42,.14);padding-top:14px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.tchip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(15,23,42,.08);color:#334155}
+.tchip b{color:var(--ink)}
+.tchip.g{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.tstage{position:relative;margin:0 -24px}
+.tstage>svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.tsign{position:absolute;z-index:3;transform:translateX(-50%);font-size:12px;font-weight:800;padding:5px 13px;border-radius:10px;white-space:nowrap;
+  background:linear-gradient(180deg,#fde68a,#fbbf24);color:#78350f;border:1.5px solid #b45309;box-shadow:0 4px 0 #92400e,0 10px 18px -10px rgba(120,53,15,.8)}
+.tgapt{position:absolute;z-index:3;transform:translate(-50%,-50%);font-size:11px;font-weight:800;color:#78350f;background:#fffbeb;border:1.5px solid #d97706;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.tground{position:absolute;z-index:3;left:50%;transform:translateX(-50%);font-size:12.5px;font-weight:800;color:#14532d;background:rgba(255,255,255,.9);border:1.5px solid #4ade80;border-radius:999px;padding:5px 14px;white-space:nowrap}
+.tcard{position:absolute;z-index:2;border-radius:20px;padding:12px 14px;background:rgba(255,255,255,.97);border:1px solid #fff;
+  box-shadow:0 1px 0 #fff inset,0 18px 40px -20px rgba(20,83,45,.45),0 2px 6px -2px rgba(30,41,90,.1)}
+.tcard.latest{box-shadow:0 0 0 2.5px #4ade80,0 18px 40px -16px rgba(21,128,61,.55)}
+.tstage.anim .tcard{opacity:0;animation:tcard .55s var(--spring) forwards}
+@keyframes tcard{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.tstage.anim>svg .tlimb{transform-box:fill-box;animation:tfade .5s ease both}
+@keyframes tfade{from{opacity:0}}
+.ttop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tnum{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px;
+  background:radial-gradient(circle at 35% 30%,#86efac,#15803d 75%);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #15803d}
+.tnum.first{background:radial-gradient(circle at 35% 30%,#fcd34d,#b45309 75%);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #92400e}
+.ttop .tn{font-weight:800;font-size:15.5px}
+.ttag{font-size:10.5px;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#fef3c7;color:#92400e}
+.tcard.latest .ttag.lt{background:#dcfce7;color:#166534}
+.tdelta{margin-left:auto;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tdelta.up{background:#dcfce7;color:#15803d}.tdelta.dn{background:#fee2e2;color:#b91c1c}.tdelta.eq{background:#f1f5f9;color:#475569}.tdelta.zr{background:#fef3c7;color:#b45309}
+.twhen{font-size:12.5px;color:#334155;margin:3px 0 0 34px}.twhen b{color:var(--ink)}.twhen span{color:var(--mut)}
+table.tval{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+table.tval th{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);font-weight:800;text-align:right;padding:3px 6px;border-bottom:1px solid rgba(15,23,42,.08)}
+table.tval th:first-child,table.tval td:first-child{text-align:left}
+table.tval td{text-align:right;padding:4px 6px;border-bottom:1px dashed rgba(15,23,42,.07);font-variant-numeric:tabular-nums}
+table.tval tr.tot td{border-bottom:0;font-weight:800;font-size:14px;padding-top:6px}
+table.tval td.chg{background:#fef9c3;border-radius:6px;box-shadow:inset 0 0 0 1px #fde047}
+table.tval .old{display:block;font-size:10px;color:#94a3b8;text-decoration:line-through;font-weight:600;line-height:1.1}
+table.tval .zero{color:#b45309}
+.tnoval{margin-top:8px;font-size:12px;color:var(--mut);font-style:italic}
+.tfoot{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tfoot a{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,#15803d,#16a34a);box-shadow:0 8px 16px -10px rgba(21,128,61,.9);transition:transform .2s var(--spring)}
+.tfoot a:hover{transform:translateY(-1px) scale(1.03)}
+.tempty{padding:30px;text-align:center;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -607,6 +660,10 @@ tr:hover .phb,.phb:focus-visible{opacity:1}
 <ellipse cx="100" cy="78" rx="7" ry="26" fill="url(#fur)" filter="url(#soft)"/><ellipse cx="100" cy="54" rx="7.5" ry="8" fill="#fff" filter="url(#soft)"/>
 <circle cx="97" cy="52" r="1.4" fill="#3b2a6b"/><circle cx="103" cy="52" r="1.4" fill="#3b2a6b"/></g></svg></div>
 <div class="arch" id="arch" role="dialog" aria-label="All months"></div>
+<div class="tmod" id="tmod"><div class="tbox glass sheen" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="phd"><div><h4 id="tTitle"><span class="tic">🌳</span>Submission Tree</h4><p class="s" id="tSub"></p></div><button class="btn x" id="tClose">Close</button></div>
+  <div class="tbody" id="tBody"></div>
+</div></div>
 <div class="pmod" id="pmod"><div class="pbox glass sheen" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <div class="phd"><div><h4 id="pTitle">Photos</h4><p class="s" id="pSub"></p></div><button class="btn x" id="pClose">Close</button></div>
   <div class="pbar">
@@ -1004,7 +1061,7 @@ function cols(b = sheet){
 function cell(k, c){
   if (k === "date"){ const bad = c.date && !/^\d{4}-\d{2}-\d{2}/.test(c.date);
     return `<input data-k="date" value="${esc(fmtDate(c.date))}" placeholder="Paste or type any date" class="${bad?"bad":""}" ${bad?'title="Date not recognised"':""}>`; }
-  return `<input data-k="${k}" value="${esc(c[k])}" class="${k==="st"?"st":""}" ${k==="st"?`title="${esc(STL[c.st]||"")}"`:""}>`;
+  return `<input data-k="${k}" value="${esc(c[k])}" class="${k==="st"?"st":""}" ${k==="st"?`title="${esc(STL[c.st]||"")}"`:""}${k==="req" && hasTree(c) ? " data-tree" : ""}>`;
 }
 const rowCls = c => `st-${esc(c.st)}${c.pink?" pink":""}`;
 function renderGrid(){
@@ -1324,6 +1381,7 @@ function patchRow(c){
     if (inp.value !== v){ inp.value = v; const td = inp.closest("td"); td.classList.remove("remote"); void td.offsetWidth; td.classList.add("remote"); }
     if (k === "st") inp.title = STL[c.st] || "";
     if (k === "date") inp.classList.toggle("bad", !!c.date && !/^\d{4}-\d{2}-\d{2}/.test(c.date));
+    if (k === "req") inp.toggleAttribute("data-tree", hasTree(c));
   });
   const pb = tr.querySelector(".phb"); if (pb){ pb.classList.toggle("has", !!c.pc); pb.innerHTML = CAM + (c.pc ? `<span>${c.pc}</span>` : ""); }
 }
@@ -1370,7 +1428,7 @@ async function ensureMonth(){
 function kickOut(msg){ logout().then(() => { $("lerr").textContent = msg; }); }
 async function logout(){
   try { if (ME) await remove(ref(db, `presence/${ME.uid}`)); } catch(e){}
-  UNSUB.forEach(f => f()); MUNSUB.forEach(f => f()); UNSUB = []; MUNSUB = [];
+  UNSUB.forEach(f => f()); MUNSUB.forEach(f => f()); UNSUB = []; MUNSUB = []; REPORTS = {}; closeTree();
   try { closePhotos(); } catch(e){}
   ME = null; cases = []; months = []; VM = null; loaded = false; PRES = {}; USERS = {};
   $("gw").innerHTML = ""; $("online").innerHTML = "";
@@ -1408,7 +1466,7 @@ async function startSession(user){
   /* team list (names feed the Assigned-to suggestions) */
   UNSUB.push(onValue(ref(db, "users"), s => {
     USERS = s.val() || {};
-    OPTS.asg = [...new Set(EMP.concat(Object.values(USERS).map(u => u.name)))].sort().map(e => [e,""]);
+    OPTS.asg = [...new Set(EMP.concat(Object.values(USERS).filter(u => u && !u.bot).map(u => u.name)))].sort().map(e => [e,""]);
     if (sheet === "TEAM") scheduleRender();
   }));
   /* custom banks */
@@ -1418,6 +1476,9 @@ async function startSession(user){
     list.forEach(x => { if (x && x.name && !BANKS.includes(x.name)){ CUSTOM[x.name] = x; BANKS.push(x.name); } });
     if (loaded) scheduleRender();
   }));
+  /* iLens report submissions (Submission Tree) */
+  UNSUB.push(onValue(ref(db, "reports/ICICI"), s => { REPORTS = s.val() || {}; treeRefresh(); },
+    err => { REPORTS = {}; console.warn("Submission Tree: reports not readable —", err && err.code); }));
   /* months */
   UNSUB.push(onValue(ref(db, "months"), s => {
     const prevLatest = months[months.length-1];
@@ -1436,6 +1497,162 @@ onAuthStateChanged(auth, user => {
   startSession(user).catch(err => { console.error(err); $("lerr").textContent = "Could not load: " + (err.code || err.message); signOut(auth); });
 });
 $("me").addEventListener("click", () => openSheet("TEAM"));
+
+
+/* ---------- Submission Tree (secret: Ctrl + hover / Ctrl + click on Req ID) — branch view ---------- */
+let REPORTS = {}, treeId = null;
+const reqList = v => String(v ?? "").match(/\d{6,}/g) || [];
+function hasTree(c){ return KIND(c.bank || sheet) === "C" && reqList(c.req).some(r => REPORTS[r]); }
+const ordinal = n => n + (["th","st","nd","rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)] || "th");
+const tDate = t => new Date(t).toLocaleDateString("en-GB", {day: "2-digit", month: "short", year: "numeric"});
+const tTime = t => new Date(t).toLocaleTimeString("en-IN", {hour: "2-digit", minute: "2-digit", hour12: true});
+const tNum = n => (n == null || !isFinite(n)) ? "–" : Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const tRs = n => (n == null || !isFinite(n)) ? "–" : "₹" + tNum(n);
+function tGap(a, b){
+  const d = Math.round((new Date(new Date(b).toDateString()) - new Date(new Date(a).toDateString())) / 86400000);
+  return d <= 0 ? "Same day" : d === 1 ? "Next day" : d + " days later";
+}
+const tTotal = v => !v ? null : (v.total != null ? v.total : ((v.land ? v.land.amt || 0 : 0) + (v.bua ? v.bua.amt || 0 : 0)) || (v.land || v.bua ? 0 : null));
+const hasBua = v => !!(v && v.bua && ((v.bua.area || 0) > 0 || (v.bua.amt || 0) > 0));
+function tDelta(cur, prev, i){
+  const c = tTotal(cur), p = i ? tTotal(prev) : null;
+  if (c == null) return "";
+  if (i === 0 || p == null) return c === 0 ? '<span class="tdelta zr">Zero valuation</span>' : "";
+  if (p === 0 && c === 0) return '<span class="tdelta zr">Zero valuation</span>';
+  if (p === 0) return `<span class="tdelta zr">₹0 → ${esc(tRs(c))}</span>`;
+  if (c === 0) return `<span class="tdelta dn">▼ To zero · −${esc(tRs(p))}</span>`;
+  if (c === p) return '<span class="tdelta eq">= No change · 0%</span>';
+  const pct = (c - p) / p * 100, up = c > p;
+  return `<span class="tdelta ${up ? "up" : "dn"}">${up ? "▲ +" : "▼ −"}${Math.abs(pct).toFixed(1)}% · ${up ? "+" : "−"}${esc(tRs(Math.abs(c - p)))}</span>`;
+}
+function tCell(cur, old, zero){
+  if (cur == null) return "<td>–</td>";
+  const changed = old !== undefined && old !== null && old !== cur;
+  return `<td class="${changed ? "chg" : ""}${zero && !cur ? " zero" : ""}">${changed ? `<span class="old">${esc(tNum(old))}</span>` : ""}${esc(tNum(cur))}</td>`;
+}
+function tValTable(v, pv){
+  if (!v || (!v.land && !hasBua(v) && v.total == null)) return '<div class="tnoval">Valuation details not available for this submission.</div>';
+  const tot = tTotal(v), zero = tot === 0;
+  const row = (label, k) => { const x = v[k], o = pv && pv[k] ? pv[k] : (pv ? {} : null);
+    return `<tr><td>${label}</td>${tCell(x.area, o ? o.area : undefined)}${tCell(x.rate, o ? o.rate : undefined, zero)}${tCell(x.amt, o ? o.amt : undefined, zero)}</tr>`; };
+  const ptot = pv ? tTotal(pv) : null;
+  return `<table class="tval"><tr><th>Item</th><th>Area (sq.ft.)</th><th>Rate (₹)</th><th>Amount (₹)</th></tr>
+    ${v.land ? row("Land", "land") : ""}${hasBua(v) ? row("Built-up", "bua") : ""}
+    <tr class="tot"><td>Total value</td><td></td><td></td><td class="${ptot != null && ptot !== tot ? "chg" : ""}${zero ? " zero" : ""}">${ptot != null && ptot !== tot ? `<span class="old">${esc(tRs(ptot))}</span>` : ""}${esc(tRs(tot))}</td></tr></table>`;
+}
+/* --- tree art (SVG) --- */
+function tRand(seed){ let r = 0; for (const ch of String(seed)) r = (r * 31 + ch.charCodeAt(0)) % 233280; return () => (r = (r * 9301 + 49297) % 233280) / 233280; }
+function tBez(p0, p1, p2, p3, t){ const m = 1 - t; return [m*m*m*p0[0] + 3*m*m*t*p1[0] + 3*m*t*t*p2[0] + t*t*t*p3[0], m*m*m*p0[1] + 3*m*m*t*p1[1] + 3*m*t*t*p2[1] + t*t*t*p3[1]]; }
+function tLimb(p0, p1, p2, p3, w0, w1){
+  const a = [], b = [];
+  for (let t = 0; t <= 1.0001; t += .05){
+    const m = 1 - t, [x, y] = tBez(p0, p1, p2, p3, t);
+    const dx = 3*m*m*(p1[0]-p0[0]) + 6*m*t*(p2[0]-p1[0]) + 3*t*t*(p3[0]-p2[0]), dy = 3*m*m*(p1[1]-p0[1]) + 6*m*t*(p2[1]-p1[1]) + 3*t*t*(p3[1]-p2[1]);
+    const l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, w = w0 + (w1 - w0) * t;
+    a.push(`${(x + nx*w).toFixed(1)},${(y + ny*w).toFixed(1)}`); b.unshift(`${(x - nx*w).toFixed(1)},${(y - ny*w).toFixed(1)}`);
+  }
+  return `<polygon class="tlimb" points="${a.join(" ")} ${b.join(" ")}" fill="url(#tLimbG)"/>`;
+}
+const tLeaf = (x, y, ang, sz, g) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)}) scale(${sz.toFixed(2)})"><path d="M0 0 C 6 -7, 18 -7, 24 0 C 18 7, 6 7, 0 0 Z" fill="url(#${g})" stroke="#14532d" stroke-opacity=".25" stroke-width=".6"/><path d="M1 0 L 22 0" stroke="#14532d" stroke-opacity=".35" stroke-width=".7"/></g>`;
+function tCluster(R, x, y, n, spread, big){ let o = ""; for (let k = 0; k < n; k++){ const a = R() * 6.283, r = R() * spread; o += tLeaf(x + Math.cos(a) * r, y + Math.sin(a) * r * .7, R() * 360, (big ? 1.15 : .85) + R() * .5, ["tLf1","tLf2","tLf3"][k % 3]); } return o; }
+const tFlower = (x, y) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${[0,72,144,216,288].map(a => `<ellipse rx="5" ry="3" cx="5" transform="rotate(${a})" fill="#fbcfe8" stroke="#ec4899" stroke-width=".6"/>`).join("")}<circle r="2.6" fill="#facc15"/></g>`;
+const T_DEFS = `<defs>
+ <linearGradient id="tBarkG" x1="0" x2="1"><stop offset="0" stop-color="#5b3412"/><stop offset=".35" stop-color="#8b5a2b"/><stop offset=".6" stop-color="#a0692f"/><stop offset="1" stop-color="#4a2a0e"/></linearGradient>
+ <linearGradient id="tLimbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0692f"/><stop offset="1" stop-color="#5b3412"/></linearGradient>
+ <radialGradient id="tLf1" cx=".3" cy=".3"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#16a34a"/></radialGradient>
+ <radialGradient id="tLf2" cx=".3" cy=".3"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#22c55e"/></radialGradient>
+ <radialGradient id="tLf3" cx=".3" cy=".3"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#166534"/></radialGradient>
+ <radialGradient id="tCrownG"><stop offset="0" stop-color="#86efac" stop-opacity=".5"/><stop offset="1" stop-color="#86efac" stop-opacity="0"/></radialGradient>
+ <linearGradient id="tGrassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#4d7c0f"/></linearGradient></defs>`;
+
+function treeSection(r, c, W, anim){
+  const list = Object.values(REPORTS[r] || {}).filter(x => x && x.at).sort((a, b) => a.at - b.at);
+  if (!list.length) return "";
+  const n = list.length, last = list[n - 1], R = tRand(r);
+  const CX = W / 2, CW = Math.min(410, Math.floor(W / 2) - 90), TOP = 66, STEP = 330, FIRST = TOP + 150;
+  const H = FIRST + (n - 1) * STEP + 330;
+  const yTop = TOP + 34, yBot = H - 70;
+  const tx = y => CX + Math.sin((y - yTop) / 170) * 10, tw = y => 9 + 22 * ((y - yTop) / (yBot - yTop));
+  let svg = T_DEFS;
+  list.forEach((s, i) => { const side = i % 2 ? 1 : -1, y = FIRST + i * STEP; svg += `<ellipse cx="${CX + side * (CW / 2 + 110)}" cy="${y - 20}" rx="${CW / 2 + 140}" ry="150" fill="url(#tCrownG)"/>`; });
+  const L = [], Rt = [];
+  for (let y = yTop; y <= yBot; y += 10){ L.push(`${(tx(y) - tw(y)).toFixed(1)},${y}`); Rt.unshift(`${(tx(y) + tw(y)).toFixed(1)},${y}`); }
+  Rt.unshift(`${(tx(yBot) + tw(yBot) + 40).toFixed(1)},${yBot + 28}`); L.push(`${(tx(yBot) - tw(yBot) - 40).toFixed(1)},${yBot + 28}`);
+  svg += `<polygon points="${L.join(" ")} ${Rt.join(" ")}" fill="url(#tBarkG)"/>`;
+  for (let k = 0; k < 8 + n * 6; k++){ const y = yTop + 40 + R() * (yBot - yTop - 60), x = tx(y) + (R() - .5) * tw(y) * 1.2;
+    svg += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} q ${((R() - .5) * 6).toFixed(1)} 14 0 ${(18 + R() * 20).toFixed(1)}" stroke="#3f220a" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/>`; }
+  let html = "";
+  list.forEach((s, i) => {
+    const side = i % 2 ? 1 : -1, y = FIRST + i * STEP, latest = i === n - 1 && n > 1;
+    const sx = tx(y + 60), p0 = [sx, y + 60], p3 = [CX + side * 215, y - 36], p1 = [sx + side * 70, y + 40], p2 = [CX + side * 120, y - 40];
+    const m = tBez(p0, p1, p2, p3, .55), m2 = tBez(p0, p1, p2, p3, .3), t1 = [m[0] + side * 55, m[1] - 62], t2 = [m2[0] + side * 40, m2[1] + 48];
+    svg += `<g style="animation-delay:${(.15 + i * .12).toFixed(2)}s" class="tlimb">` + tLimb(p0, p1, p2, p3, 13, 4)
+      + tLimb(m, [m[0] + side * 10, m[1] - 30], [t1[0] - side * 20, t1[1] + 10], t1, 4, 1.5)
+      + tLimb(m2, [m2[0] + side * 12, m2[1] + 20], [t2[0] - side * 14, t2[1]], t2, 3.5, 1.2)
+      + tCluster(R, t1[0], t1[1], 10, 26, true) + tCluster(R, t2[0], t2[1], 6, 18, false) + tCluster(R, p3[0], p3[1], 8, 24, true)
+      + (latest || n === 1 ? tFlower(t1[0] + 8, t1[1] - 6) + tFlower(t2[0], t2[1] + 4) : "")
+      + `<circle cx="${sx.toFixed(1)}" cy="${y + 60}" r="10" fill="#5b3412" stroke="#3f220a" stroke-width="1.5"/></g>`;
+    const left = side < 0 ? Math.max(16, CX - 215 - CW + 40) : Math.min(W - 16 - CW, CX + 215 - 40);
+    const pv = i ? (list[i - 1].val || null) : null;
+    html += `<div class="tcard${latest ? " latest" : ""}" style="left:${left.toFixed(0)}px;top:${(y - 130).toFixed(0)}px;width:${CW}px;animation-delay:${(.3 + i * .12).toFixed(2)}s">
+      <div class="ttop"><span class="tnum${i === 0 ? " first" : ""}">${i + 1}</span><span class="tn">${esc(ordinal(i + 1))} Submission</span>${i === 0 ? '<span class="ttag">Root</span>' : ""}${latest ? '<span class="ttag lt">Latest</span>' : ""}${tDelta(s.val, pv, i)}</div>
+      <div class="twhen"><b>${esc(tDate(s.at))}</b> · ${esc(tTime(s.at))}${s.by ? ` <span>· by ${esc(s.by)}</span>` : ""}</div>
+      ${tValTable(s.val, i ? pv || {} : null)}
+      <div class="tfoot">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">📄 Open PDF ↗</a>` : ""}</div></div>`;
+    if (i < n - 1) html += `<div class="tgapt" style="left:${tx(y + STEP / 2 + 60).toFixed(0)}px;top:${(y + STEP / 2 + 60).toFixed(0)}px">${esc(tGap(s.at, list[i + 1].at))}</div>`;
+  });
+  svg += tCluster(R, tx(yTop), yTop - 6, 9, 20, false);
+  svg += `<path d="M0 ${H - 40} C ${W * .17} ${H - 70}, ${W * .36} ${H - 58}, ${CX} ${H - 62} C ${W * .64} ${H - 66}, ${W * .83} ${H - 72}, ${W} ${H - 44} L ${W} ${H} L 0 ${H} Z" fill="url(#tGrassG)"/>`;
+  for (let k = 0; k < Math.round(W / 13); k++){ const x = R() * W, y = H - 44 - R() * 10;
+    svg += `<path d="M${x.toFixed(1)} ${(y + 16).toFixed(1)} q ${((R() - .5) * 6).toFixed(1)} -10 ${((R() - .5) * 8).toFixed(1)} -${(10 + R() * 12).toFixed(1)}" stroke="#4d7c0f" stroke-width="1.6" fill="none" stroke-linecap="round"/>`; }
+  html += `<div class="tsign" style="left:${CX}px;top:${TOP - 52}px">🌱 Root · first report ${esc(tDate(list[0].at))}</div>`;
+  const lt = tTotal(last.val);
+  html += `<div class="tground" style="top:${H - 32}px">🍃 ${n === 1 ? "1 submission" : n + " submissions"} · latest ${esc(tDate(last.at))}${lt != null ? " · " + esc(tRs(lt)) : ""}</div>`;
+  const ft = tTotal(list[0].val), app = last.app || c.app || "";
+  return `<div class="tsec">
+    <div class="tchips"><span class="tchip g">Req ID <b>${esc(r)}</b></span>${app ? `<span class="tchip">App no. <b>${esc(app)}</b></span>` : ""}<span class="tchip">${esc(c.bank || "")}</span><span class="tchip">${n === 1 ? "1 submission" : n + " submissions"}${ft != null && lt != null && n > 1 ? ` · ${esc(tRs(ft))} → ${esc(tRs(lt))}` : ""}</span></div>
+    <div class="tstage${anim ? " anim" : ""}" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>${html}</div></div>`;
+}
+function treeRefresh(){
+  if (loaded && isGrid() && KIND(sheet) === "C"){
+    document.querySelectorAll('#gw tr[data-id] input[data-k="req"]').forEach(inp => {
+      const c = cases.find(x => x.id === inp.closest("tr").dataset.id);
+      inp.toggleAttribute("data-tree", !!(c && hasTree(c)));
+    });
+  }
+  if (treeId && $("tmod").classList.contains("on")) openTree(treeId, true);
+}
+function openTree(id, refresh){
+  const c = cases.find(x => x.id === id); if (!c) return;
+  const reqs = reqList(c.req).filter(r => REPORTS[r]);
+  treeId = id;
+  $("tSub").textContent = (c.name || "") + (c.loc ? " · " + c.loc : "");
+  $("tmod").classList.add("on");
+  const body = $("tBody"), top = body.scrollTop;
+  const W = Math.max(760, body.clientWidth || 1100);
+  body.innerHTML = reqs.length ? reqs.map(r => treeSection(r, c, W, !refresh)).join("") : '<div class="tempty">No submissions for this case yet.</div>';
+  if (refresh) body.scrollTop = top; else body.scrollTop = 0;
+}
+function closeTree(){ const m = $("tmod"); if (m) m.classList.remove("on"); treeId = null; }
+$("tClose").addEventListener("click", closeTree);
+$("tmod").addEventListener("click", e => { if (e.target.id === "tmod") closeTree(); });
+addEventListener("resize", () => { if (treeId && $("tmod").classList.contains("on")) openTree(treeId, true); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("tmod").classList.contains("on")){ e.stopImmediatePropagation(); closeTree(); } }, true);
+/* Ctrl (or ⌘) held → hand cursor on Req IDs that have a Submission Tree */
+let ctrlOn = false;
+const setCtrl = on => { on = !!on; if (on !== ctrlOn){ ctrlOn = on; document.body.classList.toggle("tctrl", on); } };
+addEventListener("keydown", e => { if (e.key === "Control" || e.key === "Meta") setCtrl(true); });
+addEventListener("keyup", e => { if (e.key === "Control" || e.key === "Meta") setCtrl(false); });
+addEventListener("blur", () => setCtrl(false));
+document.addEventListener("mousemove", e => setCtrl(e.ctrlKey || e.metaKey), {passive: true});
+const treeTarget = e => (e.ctrlKey || e.metaKey) && e.target.closest && e.target.closest('#gw input[data-k="req"][data-tree]');
+$("gw").addEventListener("mousedown", e => {
+  const inp = treeTarget(e); if (!inp) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const tr = inp.closest("tr[data-id]"); if (tr) openTree(tr.dataset.id);
+}, true);
+$("gw").addEventListener("click", e => { if (treeTarget(e)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+$("gw").addEventListener("input", e => { const t = e.target; if (t && t.dataset && t.dataset.k === "req" && KIND(sheet) === "C") t.toggleAttribute("data-tree", reqList(t.value).some(r => REPORTS[r])); });
 
 /* ---------- case photos & videos (Google Drive via Apps Script) ---------- */
 const PHOTO_API = "https://script.google.com/macros/s/AKfycbz_b9vXJQvWzF8j543f_sXQjx0VUfDmhxHmrHepEOI4_X-DErJUxICmKiFoLkhHvmE/exec";
